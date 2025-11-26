@@ -394,17 +394,17 @@ function handleAddToCart(type) {
 
 function showOrderBumpPopup(type) {
   const basePrice = type === 'primary' ? 59 : 19;
-  const bumpPrice = 10;
+  const bumpPrice = type === 'primary' ? 0 : 10; // FREE for ship today
   const total = basePrice + bumpPrice;
 
   document.getElementById('orderSummary').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <span style="color:#666">${type === 'primary' ? 'He Said She Said Pants' : 'Pre-Order: He Said She Said Pants'}</span>
+      <span style="color:#666">${type === 'primary' ? 'He Said She Said Pants (Ships Today)' : 'Pre-Order: He Said She Said Pants'}</span>
       <span style="font-weight:600">$${basePrice}</span>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #e0e0e0">
       <span style="color:#28a745;font-weight:600">+ Matching Bustier</span>
-      <span style="font-weight:600;color:#28a745">$${bumpPrice}</span>
+      <span style="font-weight:600;color:#28a745">${type === 'primary' ? 'FREE!' : '$' + bumpPrice}</span>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span style="font-size:18px;font-weight:700">Total</span>
@@ -423,7 +423,8 @@ function closeOrderBumpPopup() {
 
 function acceptOrderBump() {
   closeOrderBumpPopup();
-  const amount = window.currentOrderType === 'primary' ? 69 : 29;
+  // Ship today always $59 (free bustier), Pre-order with bump $29
+  const amount = window.currentOrderType === 'primary' ? 59 : 29;
   processOrder(amount);
 }
 
